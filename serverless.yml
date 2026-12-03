@@ -52,6 +52,9 @@ functions:
   crearActuacion:
     name: ${self:service}-${self:provider.stage}-crearActuacion
     handler: src/actuaciones/crear-actuacion/handler.handler
+  crearIncidencia:
+    name: ${self:service}-${self:provider.stage}-crearIncidencia
+    handler: src/incidencias/crear-incidencia/handler.handler
   crearEvento:
     name: ${self:service}-${self:provider.stage}-crearEvento
     handler: src/eventos/crear-evento/handler.handler
@@ -101,7 +104,7 @@ resources:
     ACTUACIONES:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: FCI_EVENTOS_${self:provider.stage}
+        TableName: FCI_ACTUACIONES_${self:provider.stage}
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: ACTUACION_ID
@@ -109,18 +112,30 @@ resources:
         KeySchema:
           - AttributeName: ACTUACION_ID
             KeyType: HASH
+        Projection:
+          ProjectionType: INCLUDE
+          NonKeyAttributes:
+            - NOMBRE
+            - DURACION_MINUTOS
+            - ESCENARIO
     INCIDENCIAS:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: FCI_EVENTOS_${self:provider.stage}
+        TableName: FCI_INCIDENCIAS_${self:provider.stage}
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
-          - AttributeName: INCIDENCIA_ID_ID
+          - AttributeName: INCIDENCIA_ID
             AttributeType: N
         KeySchema:
           - AttributeName: INCIDENCIA_ID
             KeyType: HASH
-      GlobalSecondaryIndexes:
+        Projection:
+          ProjectionType: INCLUDE
+          NonKeyAttributes:
+            - DESCRIPCION
+            - PRIORIDAD
+            - UBICACION
+        GlobalSecondaryIndexes:
               - IndexName: PorIncidencia
                 KeySchema:
                   - AttributeName: ACTUACION_ID
