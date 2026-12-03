@@ -1,5 +1,5 @@
 import { json, leerClaveInscripcion, responderError } from '../http/peticion.mjs';
-import { consultarInscripcionService } from './service.mjs';
+import { listarIncidenciaService } from './service.mjs';
 
 export async function handler(event) {
   try {

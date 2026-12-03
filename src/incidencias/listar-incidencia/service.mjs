@@ -1,15 +1,14 @@
 import { NoEncontradoError } from '../errores.mjs';
-import { buscarEventoService } from '../../eventos/buscar-evento/service.mjs';
-import { consultarInscripcionRepository } from './repository.mjs';
+import { buscarActuacionService } from '../../eventos/buscar-actuacion/service.mjs';
+import { listarIncidenciaRepository } from './repository.mjs';
 
-export async function consultarInscripcionService({ eventId, userId }) {
-  const evento = await buscarEventoService(eventId);
-  if (!evento) throw new NoEncontradoError('Evento no encontrado');
+export async function listarIncidenciaService({ actuacionId, id }) {
+  const actuacion = await buscarActuacionService(actuacionId);
+  if (!actuacion) throw new NoEncontradoError('Evento no encontrado');
 
-  const registration = await consultarInscripcionRepository(eventId, userId);
+  const registration = await listarIncidenciaRepository(actuacionId, id);
   return {
-    eventId: evento.eventId,
-    title: evento.title,
+    actuacionId: actuacion.id,
     registration
   };
 }

@@ -52,9 +52,23 @@ functions:
   crearActuacion:
     name: ${self:service}-${self:provider.stage}-crearActuacion
     handler: src/actuaciones/crear-actuacion/handler.handler
+  buscarActuacion:
+    name: ${self:service}-${self:provider.stage}-buscarActuacion
+    handler: src/actuaciones/buscar-actuacion/handler.buscarActuacionHandler
+    events:
+      - httpApi:
+          method: GET
+          path: /actuaciones/{id}
   crearIncidencia:
     name: ${self:service}-${self:provider.stage}-crearIncidencia
     handler: src/incidencias/crear-incidencia/handler.handler
+  listarIncidencia:
+    name: ${self:service}-${self:provider.stage}-listarIncidencia
+    handler: src/actuaciones/buscar-actuacion/handler.listarIncidenciaHandler
+    events:
+      - httpApi:
+          method: GET
+          path: /actuaciones/{id}/incidencias
   crearEvento:
     name: ${self:service}-${self:provider.stage}-crearEvento
     handler: src/eventos/crear-evento/handler.handler
