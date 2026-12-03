@@ -73,7 +73,7 @@ functions:
     handler: src/incidencias/modificar-prioridad/handler.handler
     events:
       - httpApi: 
-          method: PATCH, 
+          method: PATCH
           path: /incidencias/{id}
   crearEvento:
     name: ${self:service}-${self:provider.stage}-crearEvento
