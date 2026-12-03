@@ -69,6 +69,12 @@ functions:
       - httpApi:
           method: GET
           path: /actuaciones/{id}/incidencias
+  modificarPrioridad:
+    handler: src/incidencias/modificar-prioridad/handler.handler
+    events:
+      - httpApi: 
+          method: PATCH, 
+          path: /incidencias/{id}
   crearEvento:
     name: ${self:service}-${self:provider.stage}-crearEvento
     handler: src/eventos/crear-evento/handler.handler
